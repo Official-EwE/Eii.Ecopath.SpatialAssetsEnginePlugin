@@ -14,5 +14,6 @@
     <File Path=".github/workflows/build-check.yml" />
     <File Path=".github/workflows/release-nuget.yml" />
   </Folder>
+  <Project Path="Eii.Ecopath.SpatialAssetsEnginePlugin.Tests/Eii.Ecopath.SpatialAssetsEnginePlugin.Tests.vbproj" />
   <Project Path="Eii.Ecopath.SpatialAssetsEnginePlugin/Eii.Ecopath.SpatialAssetsEnginePlugin.vbproj" />
 </Solution>

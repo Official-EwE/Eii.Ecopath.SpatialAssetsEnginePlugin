@@ -256,6 +256,17 @@ Namespace SpatialData
         Public MustOverride Function ExportTo(strPath As String) As ISpatialDataSet _
             Implements ISpatialDataSet.ExportTo
 
+        ''' <summary>Normalizes separators in relative paths read from dataset configuration.</summary>
+        Protected Shared Function NormalizeRelativeConfigurationPath(strPath As String) As String
+            If Path.DirectorySeparatorChar <> "/"c OrElse String.IsNullOrEmpty(strPath) OrElse
+               Path.IsPathRooted(strPath) OrElse strPath.StartsWith("\", StringComparison.Ordinal) OrElse
+               (strPath.Length >= 2 AndAlso Char.IsLetter(strPath(0)) AndAlso strPath(1) = ":"c) Then
+                Return strPath
+            End If
+
+            Return strPath.Replace("\"c, "/"c)
+        End Function
+
         ''' -------------------------------------------------------------------
         ''' <summary>
         ''' Returns an absolute version of a relative path.
