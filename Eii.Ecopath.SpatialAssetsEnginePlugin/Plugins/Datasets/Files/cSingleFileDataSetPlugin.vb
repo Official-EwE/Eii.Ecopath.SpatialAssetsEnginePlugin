@@ -277,7 +277,7 @@ Namespace SpatialData
 
             ' Resolve relative source path to the current config file location
             If (Me.IsSourceRelative) Then
-                Me.Source = Me.ToAbsolutePath(Me.Source, strFolderRoot)
+                Me.Source = Me.ToAbsolutePath(NormalizeRelativeConfigurationPath(Me.Source), strFolderRoot)
             End If
 
             Return True

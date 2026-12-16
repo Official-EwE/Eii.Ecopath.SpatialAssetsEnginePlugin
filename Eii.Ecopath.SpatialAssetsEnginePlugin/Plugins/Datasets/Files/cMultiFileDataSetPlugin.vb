@@ -433,7 +433,7 @@ Namespace SpatialData
                         Case "Files"
 
                             If (Me.IsSourceRelative) And (Not String.IsNullOrWhiteSpace(strFolderRoot)) Then
-                                Me.Source = Me.ToAbsolutePath(Me.Source, strFolderRoot)
+                                Me.Source = Me.ToAbsolutePath(NormalizeRelativeConfigurationPath(Me.Source), strFolderRoot)
                             End If
 
                             For Each xnChild In xn.ChildNodes
@@ -442,9 +442,9 @@ Namespace SpatialData
 
                                 ' Backwards compatibility
                                 If (xnChild.Attributes.GetNamedItem("Name") IsNot Nothing) Then
-                                    strName = Me.ToRelativePath(xnChild.Attributes("Name").InnerText, Me.Source)
+                                    strName = Me.ToRelativePath(NormalizeRelativeConfigurationPath(xnChild.Attributes("Name").InnerText), Me.Source)
                                 Else
-                                    strName = Me.ToRelativePath(xnChild.InnerText, Me.Source)
+                                    strName = Me.ToRelativePath(NormalizeRelativeConfigurationPath(xnChild.InnerText), Me.Source)
                                 End If
 
                                 ' -- Date --
